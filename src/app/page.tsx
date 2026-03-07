@@ -7,7 +7,8 @@ import SummaryCards from '@/components/SummaryCards';
 import SpendingChart from '@/components/SpendingChart';
 import ExpenseItem from '@/components/ExpenseItem';
 import DeleteModal from '@/components/DeleteModal';
-import { PlusCircle, ArrowRight, ReceiptText, Sparkles } from 'lucide-react';
+import { PlusCircle, ArrowRight, ReceiptText, Sparkles, Download } from 'lucide-react';
+import { exportToCSV } from '@/lib/utils';
 
 export default function DashboardPage() {
   const { expenses, deleteExpense, loadSampleData, isLoaded } = useExpenses();
@@ -35,13 +36,24 @@ export default function DashboardPage() {
             {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
         </div>
-        <Link
-          href="/add"
-          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span className="hidden sm:inline">Add Expense</span>
-        </Link>
+        <div className="flex items-center gap-2">
+          {expenses.length > 0 && (
+            <button
+              onClick={() => exportToCSV(expenses)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              <span className="hidden sm:inline">Export Data</span>
+            </button>
+          )}
+          <Link
+            href="/add"
+            className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span className="hidden sm:inline">Add Expense</span>
+          </Link>
+        </div>
       </div>
 
       {expenses.length === 0 ? (
