@@ -7,7 +7,7 @@ import SummaryCards from '@/components/SummaryCards';
 import SpendingChart from '@/components/SpendingChart';
 import ExpenseItem from '@/components/ExpenseItem';
 import DeleteModal from '@/components/DeleteModal';
-import { PlusCircle, ArrowRight, ReceiptText, Sparkles } from 'lucide-react';
+import { PlusCircle, ArrowRight, ReceiptText, Sparkles, Share2, Zap } from 'lucide-react';
 
 export default function DashboardPage() {
   const { expenses, deleteExpense, loadSampleData, isLoaded } = useExpenses();
@@ -76,6 +76,29 @@ export default function DashboardPage() {
       ) : (
         <>
           <SummaryCards expenses={expenses} />
+
+          {/* Export Hub promo */}
+          <Link
+            href="/export"
+            className="flex items-center gap-4 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl px-6 py-4 text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 transition-all group"
+          >
+            <div className="bg-white/20 p-2.5 rounded-xl">
+              <Share2 className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-sm">Export Hub</span>
+                <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+                  <Zap className="w-3 h-3" /> New
+                </span>
+              </div>
+              <p className="text-xs text-indigo-200 mt-0.5">
+                Templates, schedules, cloud integrations &amp; shareable links
+              </p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-indigo-300 group-hover:translate-x-1 transition-transform" />
+          </Link>
+
           <SpendingChart expenses={expenses} />
 
           {/* Recent expenses */}

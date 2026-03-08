@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, List, PlusCircle, TrendingUp } from 'lucide-react';
+import { LayoutDashboard, List, PlusCircle, TrendingUp, Share2 } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/expenses', label: 'Expenses', icon: List },
   { href: '/add', label: 'Add Expense', icon: PlusCircle },
+  { href: '/export', label: 'Export Hub', icon: Share2 },
 ];
 
 export default function Navigation() {
